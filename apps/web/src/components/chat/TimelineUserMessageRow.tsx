@@ -1289,10 +1289,10 @@ export function UserPromptMarkdown({
       ? text.lastIndexOf("\n", PROMPT_PREVIEW_CHARS)
       : -1;
   // A newline near the start would cut the preview to its first line and hide that it is cut.
-  const cut = newline > PROMPT_PREVIEW_CHARS / 2 ? newline : -1;
+  const cut = newline > PROMPT_PREVIEW_CHARS / 2 ? newline : PROMPT_PREVIEW_CHARS;
   return (
     <UserMessageBody
-      text={preview ? text.slice(0, cut > 0 ? cut : PROMPT_PREVIEW_CHARS) : text}
+      text={preview ? text.slice(0, cut) : text}
       skills={ctx.skills}
       markdownCwd={ctx.markdownCwd}
     />
